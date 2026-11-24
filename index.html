@@ -26,12 +26,18 @@
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #090d16; color: #f1f5f9; }
         .font-mono { font-family: 'JetBrains Mono', monospace; }
-    </style>
+    .prospect-header { flex-wrap: wrap; gap: .625rem; }
+.prospect-header h1 { font-size: clamp(1.25rem, 4vw, 1.9rem); letter-spacing: -.04em; }
+.prospect-workspace > * { min-width: 0; }
+.prospect-workspace label { font: 600 .875rem/1.45 system-ui, sans-serif; text-transform: none; }
+.prospect-workspace :where(button, input) { min-height: 44px; }
+.prospect-workspace :where(button, input, a):focus-visible { outline: 2px solid #a6dacc; outline-offset: 3px; }
+</style>
 </head>
 <body class="min-h-screen flex flex-col bg-[#090d16] text-slate-100">
 
     <!-- HEADER -->
-    <header class="border-b border-slate-800 bg-[#0d1322]/90 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+    <header class="prospect-header border-b border-slate-800 bg-[#0d1322]/90 backdrop-blur-md px-6 py-4 flex items-center justify-between sticky top-0 z-30">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-black text-white text-lg shadow-lg shadow-blue-600/20">
                 📍
@@ -53,17 +59,17 @@
     </header>
 
     <!-- MAIN APP -->
-    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
+    <main class="prospect-workspace flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
 
         <!-- SEARCH BAR & FILTRES -->
         <div class="p-5 rounded-2xl bg-[#111827] border border-slate-800 flex flex-col md:flex-row gap-4 items-center justify-between">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 w-full">
                 <div>
-                    <label class="text-[11px] text-slate-400 uppercase font-mono block mb-1">Niche / Métier :</label>
+                    <label class="text-[11px] text-slate-400 uppercase font-mono block mb-1" for="inputNiche">Niche / Métier :</label>
                     <input type="text" id="inputNiche" class="w-full p-2.5 rounded-xl bg-[#090d16] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" placeholder="Ex: Plombier, Dentiste, Restaurant, Agence immobilière...">
                 </div>
                 <div>
-                    <label class="text-[11px] text-slate-400 uppercase font-mono block mb-1">Ville / Région :</label>
+                    <label class="text-[11px] text-slate-400 uppercase font-mono block mb-1" for="inputCity">Ville / Région :</label>
                     <input type="text" id="inputCity" class="w-full p-2.5 rounded-xl bg-[#090d16] border border-slate-800 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" placeholder="Ex: Lyon, Paris, Bordeaux, Marseille...">
                 </div>
             </div>
